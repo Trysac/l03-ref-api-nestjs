@@ -84,6 +84,11 @@ export class Dispatcher implements Notifier {
     return this.loop !== null;
   }
 
+  /** True once `stop` ran and until the next `start` (readiness reports the outbox down). */
+  get stopped(): boolean {
+    return this.stopping;
+  }
+
   /** Oracle `Dispatcher.monotonic`: the clock used for due times (shared with the oracle). */
   monotonic(): number {
     return this.now();

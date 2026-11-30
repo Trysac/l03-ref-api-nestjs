@@ -1,5 +1,6 @@
-import type { Env, Settings } from './config';
-import { notImplemented } from './domain/stub';
+import { parseArgs } from 'node:util';
+import { createApp } from './bootstrap';
+import { type Env, isLoopback, type Settings, settingsFromEnv } from './config';
 
 export interface ListenOptions {
   host: string;
@@ -18,10 +19,36 @@ export interface CliDeps {
   seedPasswordHash?: string;
 }
 
+/** The real listener: builds the app, closes it on SIGTERM/SIGINT and listens on `host:port`. */
+async function serve(options: ListenOptions, seedPasswordHash?: string): Promise<void> {
+  const { app } = await createApp(options.settings, { seedPasswordHash });
+  app.enableShutdownHooks();
+  await app.listen(options.port, options.host);
+}
+
 /**
  * Oracle `__main__.main`: parses `--host` / `--port`, refuses test mode on a non-loopback host (exit 2),
  * starts the server with log level `warning`, and returns the exit code.
  */
-export function main(argv: readonly string[], deps: CliDeps = {}): Promise<number> {
-  return notImplemented(`main(${argv.join(' ')}, ${Object.keys(deps).length})`);
+export async function main(argv: readonly string[], deps: CliDeps = {}): Promise<number> {
+  const stderr = deps.stderr ?? ((message: string) => process.stderr.write(message));
+  const settings = settingsFromEnv(deps.env ?? process.env);
+  const { values } = parseArgs({
+    args: [...argv],
+    options: { host: { type: 'string' }, port: { type: 'string' } },
+    strict: true,
+  });
+  const host = values.host ?? settings.host;
+  const port = values.port === undefined ? settings.port : Number.parseInt(values.port, 10);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    stderr(`aforo: --port must be an integer between 0 and 65535, got ${values.port}\n`);
+    return 2;
+  }
+  if (settings.testMode && !isLoopback(host)) {
+    stderr(`aforo: test mode only listens on a loopback address, refusing ${host}\n`);
+    return 2;
+  }
+  const listen = deps.listen ?? ((options: ListenOptions) => serve(options, deps.seedPasswordHash));
+  await listen({ host, port, logLevel: 'warning', settings });
+  return 0;
 }

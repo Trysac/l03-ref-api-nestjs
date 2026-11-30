@@ -196,7 +196,7 @@ export class Oracle {
 
   /** Spec 3.1 step 1: a valid ES256 bearer token of an existing user, else 401. */
   authenticate(authorization: string | null): User {
-    if (!authorization || !authorization.startsWith('Bearer ')) throw new ProblemError('unauthorized');
+    if (!authorization?.startsWith('Bearer ')) throw new ProblemError('unauthorized');
     const token = authorization.slice('Bearer '.length).trim();
     const userId = this.issuer.verify(token, this.now());
     const user = userId ? this.store.users.get(userId) : undefined;

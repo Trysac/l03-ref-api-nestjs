@@ -3,6 +3,8 @@ import {
   createDecipheriv,
   createHash,
   createHmac,
+  createPrivateKey,
+  createPublicKey,
   sign as cryptoSign,
   verify as cryptoVerify,
   generateKeyPairSync,
@@ -29,10 +31,16 @@ export class TokenIssuer implements TokenIssuerPort {
   private readonly publicKey: KeyObject;
   readonly kid: string = randomBytes(8).toString('hex');
 
-  constructor() {
-    const pair = generateKeyPairSync('ec', { namedCurve: 'P-256' });
-    this.privateKey = pair.privateKey;
-    this.publicKey = pair.publicKey;
+  /** `privateKeyPem`: a PKCS#8 P-256 key (`AFORO_JWT_PRIVATE_KEY_FILE`); a fresh key pair otherwise. */
+  constructor(privateKeyPem?: string) {
+    if (privateKeyPem) {
+      this.privateKey = createPrivateKey(privateKeyPem);
+      this.publicKey = createPublicKey(this.privateKey);
+    } else {
+      const pair = generateKeyPairSync('ec', { namedCurve: 'P-256' });
+      this.privateKey = pair.privateKey;
+      this.publicKey = pair.publicKey;
+    }
   }
 
   issue(userId: string, now: Date): string {

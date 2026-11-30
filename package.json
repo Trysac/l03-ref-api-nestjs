@@ -1,6 +1,6 @@
 {
   "name": "l03-ref-api-nestjs",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Aforo API (contract 2.0.0) in TypeScript on NestJS 11 + Fastify, with a MongoDB atomic conditional update.",
   "license": "MIT",

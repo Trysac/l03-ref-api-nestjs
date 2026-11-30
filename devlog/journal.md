@@ -6,3 +6,9 @@
 - Global git email differs from the required author; set `user.email` locally in this repo (E002).
 - Keystone v2.5.1 applied with the backend-enterprise profile before the first commit.
 - Phase 1: SPEC.md, ADRs 0001-0005. The brief's "Postgres real" yields to the sheet's MongoDB (ADR 0005).
+- Phase 2: core port of the oracle to NestJS 11 + Fastify 5 (domain, application, in-memory store, HTTP edge).
+  Fastify 5 needed `routerOptions.maxParamLength` and a content-type default for bodyless QUERY (29 ST204 cases).
+- Conformance fast 273/273, full 379/379; `run_ci.py ci` green with 418 tests, coverage 96.5 %.
+- Mongo slice green except one RED expectation the lead got wrong (RN-03, E004); the TDD lock keeps it unmerged
+  until Miguel authorizes the one-line fix (T11). Lesson: check every RED expectation against the oracle first.
+- Phase 3: diff-reviewer PASS; medium follow-up on DNS rebinding in webhook delivery. Tagged v1.0.0.

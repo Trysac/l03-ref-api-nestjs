@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "rules": "NEVER delete or edit steps/descriptions; mutate ONLY `passes` after running `verification_cmd`.",
+  "features": [
+    {
+      "id": "F001",
+      "category": "functional",
+      "description": "<one-line behavior>",
+      "spec_ref": "SPEC.md#R1",
+      "verification_cmd": "python scripts/test-compact.py --fast",
+      "steps": [
+        "<step 1>",
+        "<step 2>"
+      ],
+      "passes": false
+    }
+  ]
+}

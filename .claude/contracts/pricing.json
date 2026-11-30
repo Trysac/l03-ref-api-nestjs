@@ -1,0 +1,21 @@
+{
+  "schema": "pricing.v1",
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+  "verified_on": "2026-11-29",
+  "stale_after_days": 30,
+  "batch_discount": 0.5,
+  "models": {
+    "claude-fable-5-2": {"input": 8.0, "output": 40.0, "cache_write_5m": 10.0, "cache_write_1h": 16.0, "cache_read": 0.20,
+                         "batch_unverified": true},
+    "claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_write_5m": 5.0, "cache_write_1h": 8.0, "cache_read": 0.20},
+    "claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_write_5m": 2.50, "cache_write_1h": 4.0, "cache_read": 0.10},
+    "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_write_5m": 0.125, "cache_write_1h": 0.20, "cache_read": 0.01,
+                         "above_100k_input_tokens": {"input": 0.50, "output": 2.50}}
+  },
+  "notes": [
+    "Recheck source when verified_on is older than stale_after_days; the factory must refuse to price with a stale table.",
+    "Fable batch pricing is not verified; do not apply batch_discount to it until confirmed."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "harness-policy.v1",
+  "fix_round_cap": 4,
+  "test_lock_globs": [
+    "tests/**",
+    "test/**",
+    "**/*_test.*",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/test_*.py",
+    "**/conftest.py",
+    "**/__snapshots__/**",
+    "**/cassettes/**",
+    "**/fixtures/**"
+  ],
+  "rule_coverage_tag": "# covers: R-",
+  "aggregates_path": "evidence/factory/aggregates.<date>.json",
+  "budgets": {
+    "context_budget": "tokens per agent call",
+    "cost_budget": "USD per item or run"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "severity-gate.v1",
+  "levels": ["CRIT", "HIGH", "MED", "LOW", "INFO"],
+  "block_publish": ["CRIT", "HIGH"],
+  "findings": {
+    "SEC-SLOPSQUAT": {
+      "severity": "HIGH",
+      "blocks_publish": true,
+      "harness_event": "SEC_SLOPSQUAT",
+      "match": "A new dependency whose name is one edit away from a popular package, or that the registry reports does not exist.",
+      "cwe": null
+    }
+  },
+  "notes": ["CWE mapping deferred to M02."]
+}

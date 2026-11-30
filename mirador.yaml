@@ -1,0 +1,5 @@
+schema: mirador.v1
+code: "L03"
+name: Aforo API NestJS
+phase: F1
+phase_goal: "Spec, ADRs and tracking for contract 2.0.0 on NestJS 11 + Fastify (local-lite, Mongo slice)"

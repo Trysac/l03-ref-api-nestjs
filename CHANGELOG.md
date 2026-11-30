@@ -2,6 +2,16 @@
 
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/).
 
+## [1.1.0] — 2026-11-30
+
+### Added
+- MongoDB capacity slice (`src/infrastructure/mongo`): one `findOneAndUpdate` guarded by `$expr` (RN-04), partial
+  unique index (RN-02), waitlist cap (RN-03), cancel + promotion + outbox in `withTransaction`, change-stream relay
+  with a sweep fallback; 23 tests on a real `mongod` replica set, including a 300-request race.
+
+### Fixed
+- RN-03 test expectation: booking c (1 seat, 1 free of 4) is `confirmed`, as the oracle decides (T11, authorized by Miguel).
+
 ## [1.0.0] — 2026-11-30
 
 ### Added

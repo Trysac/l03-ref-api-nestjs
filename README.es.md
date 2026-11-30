@@ -10,14 +10,13 @@ webhooks con entregas firmadas y una regla de aforo (RN-04) que nunca sobrevende
 
 | Verificación | Resultado (main, 2026-11-30) |
 |---|---|
-| `python scripts/run_ci.py ci` | exit 0: build, Biome, tsc, Vitest 418 tests, npm audit, gitleaks |
+| `python scripts/run_ci.py ci` | exit 0: build, Biome, tsc, Vitest 168 tests (23 sobre `mongod` real), conformidad rápida, npm audit, gitleaks |
 | Cobertura | líneas 96.5 % (umbral 85 %), `src/domain` 97.6 % (umbral 90 %) |
 | Conformidad, perfil rápido | 273/273 |
 | Conformidad, perfil completo | 379/379 ([evidencia](evidence/2026-11-30/)) |
 
-El slice de MongoDB (un `findOneAndUpdate` protegido con `$expr`, relay del outbox por change streams, probado
-sobre un `mongod` real) está en la rama `feat/mongo-slice`. Aún no se fusiona: una expectativa de un test RED es
-incorrecta y el candado TDD prohíbe editarla sin aprobación del dueño (`STATE.md`, T11).
+El slice de MongoDB (`src/infrastructure/mongo`: un `findOneAndUpdate` protegido con `$expr`, relay del outbox por
+change streams) corre 23 tests sobre un `mongod` real (`npx vitest run test/mongo`), incluida una carrera de 300 peticiones.
 
 ## Ejecutar
 

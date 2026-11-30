@@ -19,7 +19,7 @@ problem: 'Booking APIs on document databases usually reach for locks or transact
 outcomes:
   - 'All 45 operations of the Aforo contract 2.0.0 on NestJS 11 with the Fastify adapter, validated by Ajv against the OpenAPI document.'
   - 'RN-04 capacity held by one findOneAndUpdate with a $expr guard; multi-document transactions only for cancel plus promotion.'
-  - 'Conformance suite green: full profile 379/379; Mongo slice on a real mongod 8.0.4 replica set kept on a branch until one test expectation is approved.'
+  - 'Conformance suite green: full profile 379/379; Mongo slice tested on a real mongod 8.0.4 replica set, including a 300-request race.'
 evidence: []
 highlights: [contract-first, atomic-conditional-update, change-stream-outbox, conformance-suite]
 visibility: public # the target once Miguel publishes it; the repository is private until then

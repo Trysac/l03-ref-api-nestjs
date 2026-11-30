@@ -108,7 +108,7 @@
         "test/mongo green on a real mongod 8.0.4 replica set",
         "300-request race: no overselling"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F010",

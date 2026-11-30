@@ -12,3 +12,5 @@
 - Mongo slice green except one RED expectation the lead got wrong (RN-03, E004); the TDD lock keeps it unmerged
   until Miguel authorizes the one-line fix (T11). Lesson: check every RED expectation against the oracle first.
 - Phase 3: diff-reviewer PASS; medium follow-up on DNS rebinding in webhook delivery. Tagged v1.0.0.
+- T11 authorized by Miguel ("Sí, autorizo T11", 2026-11-30): RN-03 test now expects c `confirmed` (7a66f1e);
+  `npx vitest run test/mongo` 23/23 on a real mongod; feat/mongo-slice merged (494d61d). Tagged v1.1.0.

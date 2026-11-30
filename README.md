@@ -10,14 +10,13 @@ webhooks with signed deliveries, and a capacity rule (RN-04) that never oversell
 
 | Check | Result (main, 2026-11-30) |
 |---|---|
-| `python scripts/run_ci.py ci` | exit 0: build, Biome, tsc, Vitest 418 tests, npm audit, gitleaks |
+| `python scripts/run_ci.py ci` | exit 0: build, Biome, tsc, Vitest 168 tests (23 on a real `mongod`), conformance fast, npm audit, gitleaks |
 | Coverage | lines 96.5 % (gate 85 %), `src/domain` 97.6 % (gate 90 %) |
 | Conformance, fast profile | 273/273 |
 | Conformance, full profile | 379/379 ([evidence](evidence/2026-11-30/)) |
 
-The MongoDB capacity slice (one `findOneAndUpdate` guarded by `$expr`, change-stream outbox relay, tested on a
-real `mongod`) lives on branch `feat/mongo-slice`. It is not merged yet: one RED test expectation is wrong
-and the TDD lock forbids editing it without the owner's approval (`STATE.md`, T11).
+The MongoDB capacity slice (`src/infrastructure/mongo`: one `findOneAndUpdate` guarded by `$expr`, change-stream
+outbox relay) runs 23 tests on a real `mongod` replica set (`npx vitest run test/mongo`), including a 300-request race.
 
 ## Run it
 

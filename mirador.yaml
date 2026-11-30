@@ -2,4 +2,4 @@ schema: mirador.v1
 code: "L03"
 name: Aforo API NestJS
 phase: F4
-phase_goal: "v1.0.0 closed; Mongo slice waits on T11"
+phase_goal: "v1.1.0 closed: core port and Mongo slice; waits on T9, T10, Docker"

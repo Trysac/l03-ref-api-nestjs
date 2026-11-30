@@ -1,19 +1,33 @@
-import { notImplemented } from './stub';
+/** Attendee CSV export (spec 3.7): formula-injection guard plus RFC 4180 quoting. */
 
-/** Oracle `csvexport.HEADER`. */
-export const HEADER: readonly string[] = [];
+export const HEADER: readonly string[] = [
+  'bookingId',
+  'displayName',
+  'email',
+  'seats',
+  'status',
+  'createdAt',
+  'checkedInAt',
+];
 
-/** Oracle `csvexport.escape_cell`: formula-injection guard, prefixes an apostrophe to cells starting with = + - @ TAB CR. */
+const DANGEROUS = ['=', '+', '-', '@', '\t', '\r'];
+
+/** Prefixes an apostrophe to cells a spreadsheet would read as a formula. */
 export function escapeCell(value: string): string {
-  return notImplemented(`escapeCell(${value})`);
+  return value !== '' && DANGEROUS.includes(value[0] as string) ? `'${value}` : value;
 }
 
-/** Oracle `csvexport.quote_cell`: RFC 4180 quoting. */
+/** RFC 4180 quoting. */
 export function quoteCell(value: string): string {
-  return notImplemented(`quoteCell(${value})`);
+  if (/[,"\r\n]/.test(value)) return `"${value.replaceAll('"', '""')}"`;
+  return value;
 }
 
-/** Oracle `csvexport.render_csv`: header plus rows, CRLF terminated. */
+/** Header plus rows, CRLF terminated. */
 export function renderCsv(rows: ReadonlyArray<readonly string[]>): string {
-  return notImplemented(`renderCsv(${rows.length})`);
+  const lines = [
+    HEADER.join(','),
+    ...rows.map((row) => row.map((cell) => quoteCell(escapeCell(cell))).join(',')),
+  ];
+  return `${lines.join('\r\n')}\r\n`;
 }

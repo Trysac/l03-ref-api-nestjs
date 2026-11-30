@@ -143,3 +143,38 @@ export interface AuditEntry {
   trace_id: string;
   seq: number;
 }
+
+/** Oracle `CalendarToken`. */
+export interface CalendarToken {
+  id: string;
+  org_id: string;
+  created_at: Date;
+  revoked: boolean;
+}
+
+/** Oracle `RefreshToken`. */
+export interface RefreshToken {
+  user_id: string;
+  family_id: string;
+  expires_at: Date;
+  used: boolean;
+}
+
+/** Oracle `IdempotencyRecord`. */
+export interface IdempotencyRecord {
+  body_hash: string;
+  status: number;
+  body: unknown;
+  headers: Record<string, string>;
+  expires_at: Date | null;
+}
+
+/** Oracle `Membership.resource_id`. */
+export function membershipResourceId(m: Pick<Membership, 'org_id' | 'user_id'>): string {
+  return `${m.org_id}/${m.user_id}`;
+}
+
+/** Oracle `Invitation.wire_status`: `expired` is derived from a pending invitation past `expires_at`. */
+export function invitationWireStatus(i: Invitation, now: Date): InvitationStatus | 'expired' {
+  return i.status === 'pending' && i.expires_at.getTime() <= now.getTime() ? 'expired' : i.status;
+}

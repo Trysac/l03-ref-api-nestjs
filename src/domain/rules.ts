@@ -1,9 +1,18 @@
+/** Pure business rules RN-01, RN-02, RN-03, RN-06, RN-07 and RN-08. */
 import type { BookingStatus, EventStatus } from './model';
-import { notImplemented } from './stub';
 
-/** Oracle `rules.waitlist_capacity`: max waiting seats for a capacity (0 when the waitlist is off). */
+/** Statuses that block a second booking of the same user and event (RN-02). */
+export const ACTIVE_FOR_UNIQUENESS: ReadonlySet<string> = new Set(['confirmed', 'waitlisted', 'checked_in']);
+/** Statuses that occupy seats. */
+export const SEATED: ReadonlySet<string> = new Set(['confirmed', 'checked_in']);
+/** Statuses cancelled together with their event (RN-10). */
+export const CANCELLED_WITH_EVENT: ReadonlySet<string> = new Set(['confirmed', 'waitlisted']);
+
+const MINUTE = 60_000;
+const CHECK_IN_OPENS_BEFORE = 30 * MINUTE;
+
 export function waitlistCapacity(capacity: number, waitlistEnabled: boolean): number {
-  return notImplemented(`waitlistCapacity(${capacity}, ${waitlistEnabled})`);
+  return waitlistEnabled ? Math.floor((capacity + 1) / 2) : 0;
 }
 
 export interface BookingDecisionInput {
@@ -14,34 +23,50 @@ export interface BookingDecisionInput {
   seats: number;
 }
 
-/** Oracle `rules.decide_booking`: `confirmed`, `waitlisted` or `null` (event-full). */
 export function decideBooking(input: BookingDecisionInput): 'confirmed' | 'waitlisted' | null {
-  return notImplemented(`decideBooking(${JSON.stringify(input)})`);
+  if (input.seatsTaken + input.seats <= input.capacity) return 'confirmed';
+  if (input.waitlistEnabled && input.waitlistTaken + input.seats <= waitlistCapacity(input.capacity, true)) {
+    return 'waitlisted';
+  }
+  return null;
 }
 
-/** Oracle `rules.select_promotions`: ids of waitlisted bookings (id, seats), FIFO, promoted into `free` seats. */
 export function selectPromotions(free: number, queue: ReadonlyArray<readonly [string, number]>): string[] {
-  return notImplemented(`selectPromotions(${free}, ${queue.length})`);
+  const promoted: string[] = [];
+  let remaining = free;
+  for (const [id, seats] of queue) {
+    if (remaining <= 0) break;
+    if (seats <= remaining) {
+      promoted.push(id);
+      remaining -= seats;
+    }
+  }
+  return promoted;
 }
 
-/** Oracle `rules.member_cancellation_open`: members may cancel while `now` is before start minus the window. */
 export function memberCancellationOpen(now: Date, start: Date, windowMinutes: number): boolean {
-  return notImplemented(
-    `memberCancellationOpen(${now.toISOString()}, ${start.toISOString()}, ${windowMinutes})`,
-  );
+  return now.getTime() < start.getTime() - windowMinutes * MINUTE;
 }
 
-/** Oracle `rules.check_in_open`: from 30 minutes before start until the end. */
 export function checkInOpen(now: Date, start: Date, end: Date): boolean {
-  return notImplemented(`checkInOpen(${now.toISOString()}, ${start.toISOString()}, ${end.toISOString()})`);
+  return start.getTime() - CHECK_IN_OPENS_BEFORE <= now.getTime() && now.getTime() <= end.getTime();
 }
 
-/** Oracle `rules.wire_event_status`: derives `finished` from a published event whose end is not after now. */
 export function wireEventStatus(stored: EventStatus, end: Date, now: Date): EventStatus | 'finished' {
-  return notImplemented(`wireEventStatus(${stored}, ${end.toISOString()}, ${now.toISOString()})`);
+  return stored === 'published' && end.getTime() <= now.getTime() ? 'finished' : stored;
 }
 
-/** Oracle `rules.counters`: `[seatsTaken, waitlistTaken]` over (status, seats) pairs. */
+/** RN-01: only published events that have not started accept bookings. */
+export function isBookable(stored: EventStatus, start: Date, now: Date): boolean {
+  return stored === 'published' && start.getTime() > now.getTime();
+}
+
 export function counters(rows: Iterable<readonly [BookingStatus, number]>): [number, number] {
-  return notImplemented(`counters(${[...rows].length})`);
+  let seatsTaken = 0;
+  let waitlistTaken = 0;
+  for (const [status, seats] of rows) {
+    if (SEATED.has(status)) seatsTaken += seats;
+    else if (status === 'waitlisted') waitlistTaken += seats;
+  }
+  return [seatsTaken, waitlistTaken];
 }

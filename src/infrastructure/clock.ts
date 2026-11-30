@@ -1,10 +1,9 @@
 import type { Clock } from '../application/ports';
-import { notImplemented } from '../domain/stub';
 
 /** Oracle `clock.SystemClock`. */
 export class SystemClock implements Clock {
   now(): Date {
-    return notImplemented('SystemClock.now');
+    return new Date();
   }
 }
 
@@ -13,16 +12,16 @@ export class FixedClock implements Clock {
   constructor(public instant: Date) {}
 
   now(): Date {
-    return notImplemented('FixedClock.now');
+    return this.instant;
   }
 }
 
 /** Oracle `clock.monotonic`: real elapsed seconds; rate limits and webhook retries always use real time. */
 export function monotonic(): number {
-  return notImplemented('monotonic');
+  return performance.now() / 1000;
 }
 
 /** Oracle `clock.unix_seconds`: real wall-clock unix time, for webhook signature timestamps. */
 export function unixSeconds(): number {
-  return notImplemented('unixSeconds');
+  return Math.floor(Date.now() / 1000);
 }

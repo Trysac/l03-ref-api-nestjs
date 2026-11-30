@@ -27,3 +27,4 @@ Sources: `00a/01-planificacion/27b-portafolio-fichas/L03-ref-api-nestjs.md` (pie
 | T8 | README en/es, manifests, CHANGELOG, development report, v1.0.0 | S6 | inline | todo | |
 | T9 | Review ADRs 0001-0005 tagged revisable-por-miguel | S2, S3, S5 | human | needs-miguel (revisar ADRs 0001-0005) | |
 | T10 | Make the repository public | S1 | human | needs-miguel (decidir cuándo hacer público el repo) | |
+| T11 | Fix the wrong RN-03 expectation at `test/mongo/capacity-store.test.ts:77` (c must be `confirmed`) | S3 | human | needs-miguel (autorizar el arreglo de una línea del test RED) | |

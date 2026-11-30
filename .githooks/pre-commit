@@ -1,0 +1,3 @@
+#!/bin/sh
+# Consolidate pending CI runs into devlog/ci.jsonl and stage them with this commit (SPEC §10).
+exec python scripts/devlog_ci.py consolidate --stage

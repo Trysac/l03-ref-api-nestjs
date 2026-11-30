@@ -8,3 +8,13 @@
 HANDOFF.md
 CLAUDE.local.md
 .claude/settings.local.json
+
+# L03 (Node)
+/node_modules/
+/dist/
+/reports/
+/coverage/
+.aforo-spec/
+evidence/local/
+devlog/ci.pending.jsonl
+.env

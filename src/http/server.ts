@@ -110,6 +110,13 @@ export class HttpServer {
   register(fastify: FastifyInstance): void {
     fastify.removeAllContentTypeParsers();
     fastify.addContentTypeParser('*', (_request, payload, done) => done(null, payload));
+    // Fastify 5 answers a QUERY without Content-Type with its own 400 before routing (RFC 10008 §2);
+    // the contract declares no QUERY operation, so it must reach the router and get 404/405 like any method.
+    fastify.addHook('onRequest', async (request) => {
+      if (request.method === 'QUERY' && request.headers['content-type'] === undefined) {
+        request.headers['content-type'] = 'application/octet-stream';
+      }
+    });
     fastify.addHook('onSend', async (_request, reply, payload) => {
       reply.header('X-Content-Type-Options', 'nosniff');
       return payload;

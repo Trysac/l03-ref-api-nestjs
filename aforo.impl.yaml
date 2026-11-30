@@ -1,0 +1,29 @@
+# Aforo implementation manifest (schema r1-impl.v1, r1-aforo-spec contract/schemas/r1-impl.v1.json).
+schema: r1-impl.v1
+id: L03
+repo: l03-ref-api-nestjs
+kind: api
+conformsTo: 2.x
+stack:
+  language: { name: typescript, version: "5.9.3" }
+  framework: { name: nestjs, version: "11.2.12" }
+  libraries:
+    - { name: fastify, version: "5.12.8" }
+    - { name: mongodb, version: "6.22.0" }
+    - { name: ajv, version: "8.20.0" }
+    - { name: jose, version: "6.2.19" }
+    - { name: argon2, version: "0.45.2" }
+    - { name: prom-client, version: "15.1.3" }
+    - { name: vitest, version: "5.1.2" }
+database: { name: mongodb, version: "8.0.4" } # Mongo capacity slice on a real mongod; local-lite runtime is in-memory (ADR 0005)
+concurrencyStrategy:
+  name: atomic-conditional-update
+  adr: docs/adr/0001-atomic-conditional-update.md
+  notes: "findOneAndUpdate on the event document guarded by $expr seatsTaken + n <= capacity; withTransaction only for cancel plus promotion and the outbox write (ADR 0005 for the local-lite runtime)"
+commands:
+  up: make up
+  seed: make seed
+  test: make test
+  conformance: make e2e
+  bench: make load
+port: 8080 # r1-impl.v1 contract port (container, docker-phase D1); local-lite binds 127.0.0.1:20380 (protocol block 20300-20399, AFORO_PORT)

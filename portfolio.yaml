@@ -1,0 +1,44 @@
+# Manifest for the Portfolio Hub (doc 06 §6.1, mesh block §6 bis).
+schemaVersion: 1
+id: l03-ref-api-nestjs
+title: Aforo API · NestJS
+tagline: A NestJS 11 booking API where one MongoDB conditional update keeps every seat honest
+type: application
+domains: [api-design, concurrency, reference-architecture]
+status: prototype
+featured: false
+period: { start: '2026-11', end: null }
+role: Architect and sole engineer
+stack: [typescript, nestjs, fastify, mongodb, vitest, biome]
+links:
+  repo: https://github.com/Trysac/l03-ref-api-nestjs
+  demo: null
+  video: null
+  caseStudy: hub
+problem: 'Booking APIs on document databases usually reach for locks or transactions to stop overselling; the question is whether a single atomic conditional update is enough.'
+outcomes:
+  - 'All 45 operations of the Aforo contract 2.0.0 on NestJS 11 with the Fastify adapter, validated by Ajv against the OpenAPI document.'
+  - 'RN-04 capacity held by one findOneAndUpdate with a $expr guard; multi-document transactions only for cancel plus promotion.'
+  - 'Mongo slice tested on a real mongod 8.0.4 replica set, including a 300-request race.'
+evidence: []
+highlights: [contract-first, atomic-conditional-update, change-stream-outbox, conformance-suite]
+visibility: public # the target once Miguel publishes it; the repository is private until then
+draft: true
+commercial:
+  name: Aforo API NestJS
+  nameValidated: false
+  elevatorPitch: 'A NestJS and MongoDB implementation of the Aforo contract that prevents overselling without locks, checked by the shared conformance suite.'
+  proofs:
+    - 'Vitest unit, e2e and real-mongod suites'
+    - 'Aforo conformance suite (fast profile in make ci)'
+  audience: 'Full-stack TypeScript recruiters in NA/EU and startups; teams running MongoDB'
+  differentiator: 'No locks, no overselling: one MongoDB update does the capacity check'
+  hook: 'Can one MongoDB update stop 300 concurrent users from overselling an event?'
+  keywords: [nestjs, typescript, mongodb, fastify, conformance]
+mesh:
+  provides: [aforo-api-nestjs]
+  consumes: [aforo-contract, aforo-conformance-suite]
+  keys: []
+  resources: []
+  tech: auto
+  related: [r1-aforo-spec, l01-ref-api-spring-boot, l07-ref-api-laravel]

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "rules": "NEVER delete or edit steps/descriptions; mutate ONLY `passes` after running `verification_cmd`.",
+  "features": [
+    {
+      "id": "F001",
+      "category": "functional",
+      "description": "skeleton, ops endpoints (healthz, readyz, metrics, openapi.json, jwks)",
+      "spec_ref": "SPEC.md",
+      "verification_cmd": "python scripts/conformance.py --fast",
+      "steps": [
+        "Vitest unit and e2e suites green",
+        "conformance fast profile green for the operations involved"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F002",
+      "category": "functional",
+      "description": "auth: register, login, refresh with rotation and reuse detection, logout, me",
+      "spec_ref": "SPEC.md",
+      "verification_cmd": "python scripts/conformance.py --fast",
+      "steps": [
+        "Vitest unit and e2e suites green",
+        "conformance fast profile green for the operations involved"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F003",
+      "category": "functional",
+      "description": "orgs, members, invitations (RN-15)",
+      "spec_ref": "SPEC.md",
+      "verification_cmd": "python scripts/conformance.py --fast",
+      "steps": [
+        "Vitest unit and e2e suites green",
+        "conformance fast profile green for the operations involved"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F004",
+      "category": "functional",
+      "description": "venues and events: ETag, If-Match, cursor pagination, publish, cancel, availability",
+      "spec_ref": "SPEC.md",
+      "verification_cmd": "python scripts/conformance.py --fast",
+      "steps": [
+        "Vitest unit and e2e suites green",
+        "conformance fast profile green for the operations involved"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F005",
+      "category": "functional",
+      "description": "bookings: RN-01..RN-08, idempotency, waitlist, promotion, check-in, CSV export",
+      "spec_ref": "SPEC.md",
+      "verification_cmd": "python scripts/conformance.py --fast",
+      "steps": [
+        "Vitest unit and e2e suites green",
+        "conformance fast profile green for the operations involved"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F006",
+      "category": "functional",
+      "description": "webhooks: outbox, signed deliveries, retries, redeliver",
+      "spec_ref": "SPEC.md",
+      "verification_cmd": "python scripts/conformance.py --fast",
+      "steps": [
+        "Vitest unit and e2e suites green",
+        "conformance fast profile green for the operations involved"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F007",
+      "category": "functional",
+      "description": "audit log with JSON Patch; calendar tokens and iCal feed",
+      "spec_ref": "SPEC.md",
+      "verification_cmd": "python scripts/conformance.py --fast",
+      "steps": [
+        "Vitest unit and e2e suites green",
+        "conformance fast profile green for the operations involved"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F008",
+      "category": "functional",
+      "description": "rate limits, i18n problem+json, test-mode routes, seed loader",
+      "spec_ref": "SPEC.md",
+      "verification_cmd": "python scripts/conformance.py --fast",
+      "steps": [
+        "Vitest unit and e2e suites green",
+        "conformance fast profile green for the operations involved"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F009",
+      "category": "functional",
+      "description": "MongoDB capacity slice: atomic conditional update (RN-04), partial unique index (RN-02), transactional cancel+promote (RN-06), change-stream outbox relay",
+      "spec_ref": "docs/adr/0001-atomic-conditional-update.md",
+      "verification_cmd": "npx vitest run test/mongo",
+      "steps": [
+        "test/mongo green on a real mongod 8.0.4 replica set",
+        "300-request race: no overselling"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F010",
+      "category": "tooling",
+      "description": "tooling: make ci, devlog, docs, manifests, conformance full profile evidence",
+      "spec_ref": "SPEC.md",
+      "verification_cmd": "python scripts/run_ci.py ci",
+      "steps": [
+        "make ci green",
+        "conformance full profile evidence in evidence/"
+      ],
+      "passes": false
+    }
+  ]
+}

@@ -18,3 +18,4 @@ CLAUDE.local.md
 evidence/local/
 devlog/ci.pending.jsonl
 .env
+.atl/

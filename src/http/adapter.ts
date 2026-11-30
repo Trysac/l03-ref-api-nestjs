@@ -2,7 +2,12 @@ import type { Body, Context, Reply } from '../application/ports';
 import type { Oracle } from '../application/service';
 import { notImplemented } from '../domain/stub';
 
-export type Handler = (oracle: Oracle, ctx: Context, body: Body, path: Record<string, string>) => Reply;
+export type Handler = (
+  oracle: Oracle,
+  ctx: Context,
+  body: Body,
+  path: Record<string, string>,
+) => Reply | Promise<Reply>;
 
 /** Oracle `app.Operation`. */
 export interface Operation {

@@ -1,5 +1,3 @@
-import { notImplemented } from '../domain/stub';
-
 /** Application errors mapped 1:1 to problem codes of `resources/contract/problems.yaml` (oracle: `application.errors`). */
 
 /** Oracle `FieldError`: one field error; `key` selects the localized message (RN-14). */
@@ -20,17 +18,20 @@ export class ProblemError extends Error {
   }
 }
 
-/** Oracle `not_found`. */
 export function notFound(): ProblemError {
-  return notImplemented('notFound');
+  return new ProblemError('not-found');
 }
 
-/** Oracle `forbidden`. */
 export function forbidden(): ProblemError {
-  return notImplemented('forbidden');
+  return new ProblemError('forbidden');
 }
 
-/** Oracle `invalid`: a single-field `validation-failed`. */
+/** A single-field `validation-failed`. */
 export function invalid(field: string, key: string): ProblemError {
-  return notImplemented(`invalid(${field}, ${key})`);
+  return new ProblemError('validation-failed', null, [{ field, key }]);
+}
+
+/** A single-parameter `malformed-request`. */
+export function malformed(param: string, key = 'invalid'): ProblemError {
+  return new ProblemError('malformed-request', null, [{ field: param, key }]);
 }

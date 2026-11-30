@@ -1,5 +1,4 @@
-import { notImplemented } from '../domain/stub';
-import type { FieldError, ProblemError } from './errors';
+import { type FieldError, ProblemError } from './errors';
 
 /** Oracle `ports.Clock`: business notion of now. */
 export interface Clock {
@@ -16,6 +15,11 @@ export interface Notifier {
   wake(): void;
 }
 
+/** Oracle `ports.NullNotifier`. */
+export class NullNotifier implements Notifier {
+  wake(): void {}
+}
+
 /** Oracle `ports.Reply`: what a use case answers; the HTTP adapter serializes it. */
 export interface Reply {
   status: number;
@@ -27,6 +31,9 @@ export interface Reply {
 
 /** Oracle `ports.Body`: lazily parsed request body so precedence (400 before 428/412 before 422) is kept. */
 export class Body {
+  private parsed: unknown = null;
+  private done = false;
+
   constructor(
     readonly raw: Uint8Array,
     readonly validator: Validator,
@@ -34,12 +41,23 @@ export class Body {
 
   /** The parsed JSON, or `400 malformed-request`. */
   json(): unknown {
-    return notImplemented('Body.json');
+    if (!this.done) {
+      try {
+        this.parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(this.raw));
+      } catch {
+        throw new ProblemError('malformed-request', 'Body is not valid JSON');
+      }
+      this.done = true;
+    }
+    return this.parsed;
   }
 
   /** The body validated against a component schema, or `422 validation-failed`. */
   validated(schema: string): Record<string, unknown> {
-    return notImplemented(`Body.validated(${schema})`);
+    const data = this.json();
+    const errors = this.validator.errors(schema, data);
+    if (errors.length > 0) throw new ProblemError('validation-failed', null, errors);
+    return data as Record<string, unknown>;
   }
 }
 
@@ -72,7 +90,7 @@ export class Context {
 
   /** Case-insensitive header lookup. */
   header(name: string): string | null {
-    return notImplemented(`Context.header(${name})`);
+    return this.headers[name.toLowerCase()] ?? null;
   }
 }
 

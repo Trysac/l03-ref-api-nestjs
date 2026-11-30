@@ -6,6 +6,14 @@ export class UnsafeMongoInputError extends Error {
   }
 }
 
-export function assertSafeMongoInput(_value: unknown): void {
-  throw new Error('not implemented');
+export function assertSafeMongoInput(value: unknown): void {
+  if (value === null || typeof value !== 'object') return;
+  if (Array.isArray(value)) {
+    for (const item of value) assertSafeMongoInput(item);
+    return;
+  }
+  for (const [key, child] of Object.entries(value)) {
+    if (key.startsWith('$') || key.includes('.')) throw new UnsafeMongoInputError(key);
+    assertSafeMongoInput(child);
+  }
 }

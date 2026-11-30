@@ -62,6 +62,7 @@ describe('MongoCapacityStore on a real mongod (ADR 0001)', () => {
 
     const bookings = await store.listBookings(eventId);
     expect(bookings.filter((b) => b.status === 'confirmed').reduce((s, b) => s + b.seats, 0)).toBe(50);
+    console.info(`[mongo] 300-race transactionRetries=${store.metrics().transactionRetries}`);
   }, 120_000);
 
   it('reports transient transaction retries in metrics without losing any booking', () => {
@@ -73,7 +74,7 @@ describe('MongoCapacityStore on a real mongod (ADR 0001)', () => {
     const eventId = await freshEvent(4); // waitlist capacity ceil(4/2) = 2
     expect((await store.reserve(eventId, 'a', 3)).kind).toBe('confirmed');
     expect((await store.reserve(eventId, 'b', 2)).kind).toBe('waitlisted');
-    expect((await store.reserve(eventId, 'c', 1)).kind).toBe('waitlisted');
+    expect((await store.reserve(eventId, 'c', 1)).kind).toBe('sold_out');
     expect((await store.reserve(eventId, 'd', 1)).kind).toBe('sold_out');
   });
 

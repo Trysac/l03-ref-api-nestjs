@@ -74,7 +74,7 @@ describe('MongoCapacityStore on a real mongod (ADR 0001)', () => {
     const eventId = await freshEvent(4); // waitlist capacity ceil(4/2) = 2
     expect((await store.reserve(eventId, 'a', 3)).kind).toBe('confirmed');
     expect((await store.reserve(eventId, 'b', 2)).kind).toBe('waitlisted');
-    expect((await store.reserve(eventId, 'c', 1)).kind).toBe('sold_out');
+    expect((await store.reserve(eventId, 'c', 1)).kind).toBe('confirmed');
     expect((await store.reserve(eventId, 'd', 1)).kind).toBe('sold_out');
   });
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "keystone/contracts/item-spec.v1.schema.json",
+  "$id": "0xc1-keystone/contracts/item-spec.v1.schema.json",
   "title": "item-spec.v1",
   "description": "One factory work item. Frozen once the harness emits CONTRACT_FROZEN; changes after that need a new item.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "keystone/contracts/run-ledger.v2.schema.json",
+  "$id": "0xc1-keystone/contracts/run-ledger.v2.schema.json",
   "title": "run-ledger.v2",
   "description": "One factory run. Rows in calls and harness_events are append-only: never edit or delete a written row.",
   "type": "object",

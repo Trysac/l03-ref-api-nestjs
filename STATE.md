@@ -4,6 +4,7 @@ Last update: 2026-11-30 (T11 authorized, Mongo slice merged, v1.1.0)
 Phase: F4 — closed v1.1.0 (core port + Mongo slice, conformance full 379/379)
 
 ## Waiting on Miguel
+- Public preparation: choose licence (MIT kept or Apache-2.0), choose history rewrite or publish without history, then decision 4 to make the repo public (since 2026-12-01; ref odd/tasks/public-prep.md P4-P6)
 none (2026-11-30 19:5x, via the portfolio manager: ADRs accepted if enterprise grade; repo stays private, publication decided later with the portfolio; Docker authorized with teardown of anything unused; Cloudflare deploy moves to the hub at the end of wave 5)
 
 ## Blocked

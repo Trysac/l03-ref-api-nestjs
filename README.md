@@ -2,6 +2,10 @@
 
 [Español](README.es.md)
 
+> **Related repositories.** The contract and its conformance suite live in [r1-aforo-spec](https://github.com/Trysac/r1-aforo-spec),
+> which lists the other Aforo implementations. Those repositories are pending publication: links to
+> them may return 404 until they are public.
+
 A TypeScript implementation of the Aforo booking contract 2.0.0 (`r1-aforo-spec` tag `v2.0.0`) on
 NestJS 11 with the Fastify adapter. All 45 operations, problem+json errors in Spanish and English,
 webhooks with signed deliveries, and a capacity rule (RN-04) that never oversells.

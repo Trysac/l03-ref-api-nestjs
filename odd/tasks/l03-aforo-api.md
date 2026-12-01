@@ -6,7 +6,7 @@ Delivery: short `feat/*` branches merged `--no-ff` to main after local `make ci`
 Runner: `python scripts/run_ci.py ci`
 
 ## Specs
-Sources: `00a/01-planificacion/27b-portafolio-fichas/L03-ref-api-nestjs.md` (piece), `R1-comun.md` (family), contract `r1-aforo-spec` tag `v2.0.0`.
+Sources: `private requirements sheet L03-ref-api-nestjs.md` (piece), `R1-comun.md` (family), contract `r1-aforo-spec` tag `v2.0.0`.
 - S1 Repo per protocol §2: `l03-ref-api-nestjs`, MIT, private; ports `20300–20399` on 127.0.0.1.
 - S2 Stack: Node ≥ 24, TypeScript strict, NestJS 11 on Fastify, Ajv 8 with the contract, jose ES256, argon2id, Vitest, Biome (ADR 0002, 0004).
 - S3 Concurrency: atomic conditional update on the event document; partial unique index for RN-02 (ADR 0001).

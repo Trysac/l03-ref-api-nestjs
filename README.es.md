@@ -2,6 +2,10 @@
 
 [English](README.md)
 
+> **Repos relacionados.** El contrato y su suite de conformidad viven en [r1-aforo-spec](https://github.com/Trysac/r1-aforo-spec),
+> que lista las demás implementaciones de Aforo. Esos repos están pendientes de publicar: sus enlaces
+> pueden dar 404 hasta que sean públicos.
+
 Implementación en TypeScript del contrato de reservas Aforo 2.0.0 (`r1-aforo-spec` tag `v2.0.0`) sobre
 NestJS 11 con el adaptador Fastify. Las 45 operaciones, errores problem+json en español e inglés,
 webhooks con entregas firmadas y una regla de aforo (RN-04) que nunca sobrevende.

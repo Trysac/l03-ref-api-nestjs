@@ -4,14 +4,13 @@ Last update: 2026-11-30 (T11 authorized, Mongo slice merged, v1.1.0)
 Phase: F4 — closed v1.1.0 (core port + Mongo slice, conformance full 379/379)
 
 ## Waiting on Miguel
-- Review ADRs 0001-0005 tagged revisable-por-miguel (since 2026-11-30; ref odd/tasks/l03-aforo-api.md T9)
-- Decide when to make the repository public (since 2026-11-30; ref odd/tasks/l03-aforo-api.md T10)
-- Authorize Docker for the Mongo replica set runtime, image, ZAP, bench and OTel (since 2026-11-30; ref odd/tasks/docker-phase.md D1-D5)
+none (2026-11-30 19:5x, via the portfolio manager: ADRs accepted if enterprise grade; repo stays private, publication decided later with the portfolio; Docker authorized with teardown of anything unused; Cloudflare deploy moves to the hub at the end of wave 5)
 
 ## Blocked
 none
 
 ## Next step
+- Docker phase unblocked: odd/tasks/docker-phase.md D1-D5; bring up only what is in use and `docker compose down` after.
 - Follow-up: pin the validated address in webhook delivery (DNS rebinding, `docs/reviews/2026-11-30-security-review.md`).
 
 ## Blocks
